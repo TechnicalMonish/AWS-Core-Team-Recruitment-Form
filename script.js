@@ -288,5 +288,29 @@ function showSuccessPage() {
   launchConfetti();
 }
 
-// Init
-showPage(1);
+function bindNavigationButtons() {
+  const navigationBindings = [
+    { id: "btnNext1", handler: () => nextPage(1) },
+    { id: "btnBack2", handler: () => prevPage(2) },
+    { id: "btnNext2", handler: () => nextPage(2) },
+    { id: "btnBack3", handler: () => prevPage(3) },
+    { id: "btnNext3", handler: () => nextPage(3) },
+    { id: "btnBack4", handler: () => prevPage(4) },
+    { id: "btnSubmit", handler: () => submitForm() },
+  ];
+
+  navigationBindings.forEach(({ id, handler }) => {
+    const button = document.getElementById(id);
+    if (!button || button.dataset.boundClick === "true") return;
+    button.addEventListener("click", (event) => {
+      event.preventDefault();
+      handler();
+    });
+    button.dataset.boundClick = "true";
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  bindNavigationButtons();
+  showPage(1);
+});
